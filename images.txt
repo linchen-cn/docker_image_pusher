@@ -28,3 +28,4 @@ golang:1.26.1-alpine
 debian:bookworm-slim
 louislam/uptime-kuma
 cloudflare/cloudflared
+jeessy/ddns-go
