@@ -23,5 +23,4 @@ calciumion/new-api
 oven/bun
 debian:bookworm-slim
 louislam/uptime-kuma
-cloudflare/cloudflared
 jeessy/ddns-go
