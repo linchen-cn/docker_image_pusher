@@ -25,6 +25,27 @@ jobs:
         echo "=============================================================================="
         df -hT
         echo "=============================================================================="
+    
+    # 构建前清理磁盘
+    - name: Free Runner Disk Space
+      shell: bash
+      run: |
+        echo "========== 清理前 =========="
+        df -h /
+
+        # 清理 apt 缓存
+        sudo apt-get clean
+        sudo rm -rf /var/lib/apt/lists/*
+
+        # 清理不需要的预装环境
+        sudo rm -rf /usr/local/lib/android
+        sudo rm -rf /usr/share/dotnet
+        sudo rm -rf /opt/ghc
+        sudo rm -rf /usr/local/.ghcup
+        sudo rm -rf /usr/local/share/boost
+
+        echo "========== 清理后 =========="
+        df -h /
 
     # 增加可用磁盘空间
     - name: Maximize build space
@@ -36,8 +57,8 @@ jobs:
         remove-dotnet: 'true'
         remove-haskell: 'true'
         # 如果空间还是不够用，可以把以下开启，清理出更多空间
-        # remove-android: 'true'
-        # remove-codeql: 'true'
+        remove-android: 'true'
+        remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
     - name: Restart docker
