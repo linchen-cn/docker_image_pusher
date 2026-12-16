@@ -3,7 +3,6 @@ node:22-alpine
 metabase/metabase:latest
 amir20/dozzle
 homeassistant/aarch64-homeassistant
-alpine:latest
 rabbitmq:management
 yandex/clickhouse-server
 redis:latest
@@ -15,16 +14,13 @@ ghcr.io/berriai/litellm:main-latest
 #xhofe/alist:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
-kylemanna/openvpn
-n8nio/n8n
-alpine/openclaw
-apache/kafka:4.0.0
+apache/kafka
 alpine:latest
 golang:1.24-alpine
 golang:1.25-alpine
-calciumion/new-api
-oven/bun:1.3.14
 golang:1.26.1-alpine
+calciumion/new-api
+oven/bun
 debian:bookworm-slim
 louislam/uptime-kuma
 cloudflare/cloudflared
