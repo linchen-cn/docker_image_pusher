@@ -64,20 +64,20 @@ jobs:
               --password-stdin \
               "$ALIYUN_REGISTRY"
 
-      # GHCR 公共镜像不需要登录；私有镜像请配置 GHCR_USERNAME / GHCR_TOKEN。
-      - name: Login to GHCR (optional)
-        if: ${{ secrets.GHCR_USERNAME != '' && secrets.GHCR_TOKEN != '' }}
-        shell: bash
+      - name: Login GHCR
         env:
           GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+        shell: bash
         run: |
-          set -euo pipefail
-          printf '%s' "$GHCR_TOKEN" |
-            skopeo login \
-              --username "$GHCR_USERNAME" \
-              --password-stdin \
-              ghcr.io
+          if [[ -n "$GHCR_USERNAME" && -n "$GHCR_TOKEN" ]]; then
+            echo "检测到 GHCR 凭据，开始登录"
+            printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+              -u "$GHCR_USERNAME" \
+              --password-stdin
+          else
+            echo "未配置 GHCR 凭据，跳过登录（仅适用于公开镜像）"
+          fi
 
       - name: Mirror images
         shell: bash
